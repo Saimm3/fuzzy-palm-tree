@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8ed">
+<title>For My Numma ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fff0f3, #e8cbd7 75%);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+  overflow-x: hidden;
+  color: #573442;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.top-heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #a34e6d;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a47c8b;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 570px;
+  perspective: 1500px;
+  filter: drop-shadow(0 15px 25px #70405030);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 18px 18px 8px;
+  background: #fffaf5;
+  border-left: 7px solid #d8b5c0;
+  box-shadow: inset 8px 0 12px #a77b8b15;
+  overflow: hidden;
+  display: none;
+  padding: 32px 23px;
+  animation: pageEnter .5s ease both;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: rotateY(-12deg) translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateX(0);
+  }
+}
+
+.cover {
+  background: #6d354d;
+  color: white;
+  padding: 0;
+  border: 4px solid #e8c3ce;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #f5d9df;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .55;
+  filter: saturate(.8);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #35182725,
+    #35182760,
+    #351827d9
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cover-small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #ffe1e9;
+}
+
+.cover-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(45px, 12vw, 60px);
+  line-height: 1.1;
+  text-shadow: 0 3px 12px #0008;
+}
+
+.cover-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  letter-spacing: 4px;
+  color: #ffe1e9;
+  margin-top: 12px;
+}
+
+.cover-bottom {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ffe5eb;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 17px;
+  right: 22px;
+  font-size: 10px;
+  color: #b68c9b;
+}
+
+.heart {
+  color: #d75b81;
+  font-size: 29px;
+  margin-bottom: 17px;
+}
+
+.page-heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: 35px;
+  color: #a34e6d;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 13px;
+  line-height: 2;
+  color: #684b56;
+  font-weight: 400;
+}
+
+.message strong {
+  color: #b04e71;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 26px;
+  color: #a34e6d;
+  margin-top: 23px;
+}
+
+.birthday {
+  background: linear-gradient(150deg, #fff8f4, #ffe9ef);
+}
+
+.birthday .page-heading {
+  font-size: 34px;
+}
+
+.birthday-message {
+  font-size: 13px;
+  line-height: 2;
+  color: #704555;
+}
+
+.big-wish {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  line-height: 1.5;
+  color: #bc426b;
+  margin-bottom: 17px;
+}
+
+.final-page {
+  background: linear-gradient(145deg, #fff8f4, #fce5eb);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.controls button {
+  border: none;
+  padding: 12px 23px;
+  border-radius: 30px;
+  background: #a34e6d;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #a34e6d30;
+}
+
+.controls button:active {
+  transform: scale(.95);
+}
+
+.controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#pageCount {
+  font-size: 11px;
+  color: #966779;
+  min-width: 45px;
+}
+
+.bottom-note {
+  font-size: 10px;
+  color: #a47c8b;
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  color: #d75b81;
+  opacity: .55;
+  pointer-events: none;
+  animation: floatUp 7s linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-height: 700px) {
+  .book {
+    height: 500px;
+  }
+  .page {
+    padding: 23px 19px;
+  }
+}
+
+@media(max-width: 360px) {
+  .book {
+    height: 520px;
+  }
+  .page {
+    padding: 25px 17px;
+  }
+  .message, .birthday-message {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top-heading">A Little Book of Love ❤️</div>
+  <div class="subtitle">Made with love · Just for you</div>
+
+  <div class="book" id="book">
+
+    <!-- PAGE 1 : COVER -->
+    <section class="page cover active">
+      <img src="image.jpg" class="cover-photo"
+           alt="My beautiful Numma">
+
+      <div class="cover-overlay"></div>
+
+      <div class="cover-content">
+        <div class="cover-small">
+          A SPECIAL EDITION · 2026
+        </div>
+
+        <div>
+          <div class="cover-title">
+            For My<br>Numma
+          </div>
+          <div class="cover-name">
+            MY BEAUTIFUL GIRL
+          </div>
+        </div>
+
+        <div class="cover-bottom">
+          WRITTEN WITH LOVE BY SAURAV
+          <br><br>
+          ♥ FOREVER SPECIAL ♥
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 2 : INTRODUCTION -->
+    <section class="page">
+      <div class="page-content">
+
+        <div class="heart">♡</div>
+
+        <div class="page-heading">
+          Hey, My Bebe!
+        </div>
+
+        <p class="message">
+          Hi, it's me, <strong>Saurav</strong>! 🥹❤️
+          <br><br>
+
+          This little love notebook is specially
+          made just for you, meri jaan.
+          <br><br>
+
+          Every page has a little piece of my heart,
+          some feelings, countless wishes and
+          all the love I sometimes fail to express
+          in words.
+          <br><br>
+
+          So, sweetheart, take your time,
+          turn every page and feel how special
+          you are to me. 🫂
+        </p>
+
+        <div class="signature">
+          With all my love, Saurav ❤️
+        </div>
+
+      </div>
+      <span class="page-number">02</span>
+    </section>
+
+
+    <!-- PAGE 3 : BIRTHDAY WISH -->
+    <section class="page birthday">
+      <div class="page-content">
+
+        <div class="heart">💗 ✨ 💗</div>
+
+        <div class="big-wish">
+          Happpppyyyy<br>
+          Birthdayyyy,<br>
+          My Nummaaa! 🥳🎂
+        </div>
+
+        <p class="birthday-message">
+          Happy Birthday, meri jaan! ❤️
+          <br><br>
+
+          I know maine kabhi-kabhi tumhe hurt kiya,
+          aur tumne mere saath bahut kuch face kiya.
+          Thank you for being patient with me
+          and loving me even during my difficult moments.
+          🥹
+          <br><br>
+
+          I never wanted to make you cry, sweetheart.
+          You are my happiness, my comfort
+          and my favourite person.
+          <br><br>
+
+          May your life always be filled with
+          endless smiles, beautiful moments,
+          success and all the happiness you deserve.
+          <br><br>
+
+          Keep shining, my Laila! 🧿
+          I love you, bebe. ❤️
+        </p>
+
+      </div>
+      <span class="page-number">03</span>
+    </section>
+
+
+    <!-- PAGE 4 : MY FEELINGS -->
+    <section class="page">
+      <div class="page-content">
+
+        <div class="heart">💞</div>
+
+        <div class="page-heading">
+          You Feel Like Home
+        </div>
+
+        <p class="message">
+          As you celebrate another year,
+          I want you to know that my greatest
+          blessing is having you in my life. ❤️
+          <br><br>
+
+          Tum sirf meri partner nahi ho,
+          tum meri closest confidant,
+          meri happiness aur mera sukoon ho.
+          🫂
+          <br><br>
+
+          Thank you for coming into my life
+          and making ordinary moments feel special.
+          <br><br>
+
+          I am excited for all the adventures,
+          little arguments, endless laughter
+          and beautiful memories
+          we are yet to create together.
+          ✨
+          <br><br>
+
+          I hope we keep choosing each other,
+          understanding each other
+          and growing together.
+          <br><br>
+
+          You will always have a special place
+          in my heart, meri jaan. ❤️
+        </p>
+
+        <div class="signature">
+          Always yours, Saurav 🧿
+        </div>
+
+      </div>
+      <span class="page-number">04</span>
+    </section>
+
+
+    <!-- PAGE 5 : THANK YOU -->
+    <section class="page final-page">
+      <div class="page-content">
+
+        <div class="heart">❤️</div>
+
+        <div class="page-heading">
+          One Last Thing...
+        </div>
+
+        <p class="message">
+          Thank you for being you, Numma.
+          <br><br>
+
+          Thank you for your love,
+          your patience, your care
+          and every little thing you do.
+          <br><br>
+
+          I may not always be perfect,
+          but my feelings for you are real.
+          <br><br>
+
+          I wish I could give you the world,
+          but for now, I hope this little notebook
+          makes you smile.
+          🥹
+          <br><br>
+
+          Happy Birthday once again,
+          my beautiful girl.
+          <br><br>
+
+          Never forget how special you are. 💗
+        </p>
+
+        <div class="signature">
+          Forever with love,<br>
+          Your Saurav ❤️
+        </div>
+
+        <div style="margin-top:22px;font-size:22px">
+          🫶🏻 💗 🧿
+        </div>
+
+      </div>
+      <span class="page-number">05</span>
+    </section>
+
+  </div>
+
+
+  <!-- NAVIGATION -->
+  <div class="controls">
+    <button id="prev" onclick="changePage(-1)" disabled>
+      ← Previous
+    </button>
+
+    <span id="pageCount">01 / 05</span>
+
+    <button id="next" onclick="changePage(1)">
+      Next Page →
+    </button>
+  </div>
+
+  <div class="bottom-note">
+    MADE WITH A LITTLE LOVE & A LOT OF FEELINGS ❤️
+  </div>
+
+</div>
+
+
+<script>
+const pages = document.querySelectorAll('.page');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const counter = document.getElementById('pageCount');
+
+let currentPage = 0;
+
+function showPage() {
+
+  pages.forEach((page, index) => {
+    page.classList.remove('active');
+
+    if(index === currentPage) {
+      page.classList.add('active');
+    }
+  });
+
+  prev.disabled = currentPage === 0;
+  next.disabled = currentPage === pages.length - 1;
+
+  counter.textContent =
+    String(currentPage + 1).padStart(2, '0')
+    + ' / ' +
+    String(pages.length).padStart(2, '0');
+
+}
+
+function changePage(direction) {
+
+  const newPage = currentPage + direction;
+
+  if(newPage < 0 || newPage >= pages.length) return;
+
+  currentPage = newPage;
+  showPage();
+
+}
+
+// Mobile swipe support
+let touchStartX = 0;
+
+document.getElementById('book').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.getElementById('book').addEventListener('touchend', e => {
+
+  const touchEndX = e.changedTouches[0].screenX;
+  const difference = touchEndX - touchStartX;
+
+  if(Math.abs(difference) > 55) {
+    changePage(difference < 0 ? 1 : -1);
+  }
+
+}, {passive: true});
+
+
+// Floating hearts
+function createHeart() {
+
+  const heart = document.createElement('div');
+  heart.className = 'floating-heart';
+  heart.innerHTML = '♥';
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 15) + 'px';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 1300);
+
+showPage();
+</script>
+
+</body>
+</html>
